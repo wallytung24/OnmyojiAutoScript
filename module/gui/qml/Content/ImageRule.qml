@@ -5,6 +5,8 @@ import "../Component"
 
 Item {
 
+    property int previewVersion: 0
+
     property alias aItemName: itemName.text
     property alias aImageName: imageName.text
     property alias aRoiFront: roiFront.text
@@ -66,6 +68,10 @@ Item {
             mirrorImage.roiGreen_width = parseInt(width)
             mirrorImage.roiGreen_height = parseInt(height)
 
+            // Force preview image to reload for the newly selected item
+            templatePreview.source = ""
+            const dir = ruleFile.file.substring(0, ruleFile.file.lastIndexOf("/"))
+            templatePreview.source = "file:///" + dir + "/" + currentItem.imageName
         }
     }
 
@@ -145,6 +151,38 @@ Item {
                     width: 200
                 }
             }
+            // template image preview
+            Item{
+                width: coi.width
+                height: visible ? 120 : 0
+                visible: typeof ruleFile.currentItem !== "undefined" && ruleFile.currentItem !== ""
+                Rectangle{
+                    width: 110
+                    height: 110
+                    anchors.centerIn: parent
+                    color: "#1a1a1a"
+                    border.color: "#444"
+                    border.width: 1
+                    Image{
+                        id: templatePreview
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        fillMode: Image.PreserveAspectFit
+                        cache: false
+                        source: {
+                            if(typeof ruleFile.currentItem === "undefined" || ruleFile.currentItem === "")
+                                return ""
+                            const dir = ruleFile.file.substring(0, ruleFile.file.lastIndexOf("/"))
+                            return "file:///" + dir + "/" + ruleFile.currentItem.imageName + "?v=" + previewVersion
+                        }
+                        onStatusChanged: {
+                            if(status === Image.Error)
+                                console.warn("Preview image not found:", source)
+                        }
+                    }
+                }
+            }
+
             // roi front
             Item{
                 width: coi.width
@@ -304,6 +342,8 @@ Item {
                 const i = ruleFile.file.lastIndexOf("/")
                 const imagepath = ruleFile.file.substring(0, i)
                 mirrorImage.save_target_image(ruleFile.currentItem.roiFront, imagepath +"/"+ruleFile.currentItem.imageName)
+                templatePreview.source = ""
+                templatePreview.source = "file:///" + imagepath + "/" + ruleFile.currentItem.imageName
                 showSuccess("Save target image")
             }
         }

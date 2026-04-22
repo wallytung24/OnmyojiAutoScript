@@ -172,7 +172,7 @@
   },
   {
     "itemName": "select_realm_on_1",
-    "imageName": "select_realm_on_1.png",
+    "imageName": "utilize_select_realm_on_1.png",
     "roiFront": "608,191,21,59",
     "roiBack": "608,191,21,59",
     "method": "Template matching",
@@ -181,7 +181,7 @@
   },
   {
     "itemName": "select_realm_on_2",
-    "imageName": "select_realm_on_2.png",
+    "imageName": "utilize_select_realm_on_2.png",
     "roiFront": "606,298,21,59",
     "roiBack": "606,298,21,59",
     "method": "Template matching",
@@ -190,7 +190,7 @@
   },
   {
     "itemName": "select_realm_on_3",
-    "imageName": "select_realm_on_3.png",
+    "imageName": "utilize_select_realm_on_3.png",
     "roiFront": "607,404,21,59",
     "roiBack": "607,404,21,59",
     "method": "Template matching",

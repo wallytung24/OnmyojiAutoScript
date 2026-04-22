@@ -209,14 +209,15 @@ class ConfigModel(ConfigBase):
 
         schema2 = task_gui.schema()
         # https://github.com/pydantic/pydantic/discussions/5687
-        if 'definitions' in schema2:
-            if 'Scheduler' in schema2['definitions']:
-                if 'properties' in schema2['definitions']['Scheduler']:
-                    properties = schema2['definitions']['Scheduler']['properties']
-                    if 'success_interval' in properties:
-                        properties['success_interval']['type'] = 'string'
-                    if 'failure_interval' in properties:
-                        properties['failure_interval']['type'] = 'string'
+        # Support both pydantic v1 ('definitions') and v2 ('$defs')
+        defs = schema2.get('definitions') or schema2.get('$defs') or {}
+        if 'Scheduler' in defs:
+            if 'properties' in defs['Scheduler']:
+                properties = defs['Scheduler']['properties']
+                if 'success_interval' in properties:
+                    properties['success_interval']['type'] = 'string'
+                if 'failure_interval' in properties:
+                    properties['failure_interval']['type'] = 'string'
         return json.dumps(schema2)
 
     def gui_task(self, task: str) -> str:

@@ -20,7 +20,7 @@
   {
     "itemName": "main_goto_exploration",
     "imageName": "page_main_goto_exploration.png",
-    "roiFront": "493,116,45,75",
+    "roiFront": "634,163,89,37",
     "roiBack": "243,100,933,211",
     "method": "Template matching",
     "threshold": 0.8,
@@ -245,8 +245,8 @@
   {
     "itemName": "ryoutoppa_goto_realmraid",
     "imageName": "page_ryoutoppa_goto_realmraid.png",
-    "roiFront": "1201,234,62,105",
-    "roiBack": "1201,234,62,105",
+    "roiFront": "1183,314,88,39",
+    "roiBack": "1176,306,102,55",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"

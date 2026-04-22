@@ -146,8 +146,8 @@
   {
     "itemName": "a_check_card",
     "imageName": "a_a_check_card.png",
-    "roiFront": "513,32,260,49",
-    "roiBack": "513,32,260,49",
+    "roiFront": "554,68,187,42",
+    "roiBack": "513,62,260,52",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"

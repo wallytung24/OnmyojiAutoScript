@@ -1,6 +1,7 @@
 [
   {
     "itemName": "d_honor",
+    "imageName": "duel_d_honor.png",
     "roiFront": "233,644,131,31",
     "roiBack": "233,643,131,31",
     "mode": "DigitCounter",
@@ -10,6 +11,7 @@
   },
   {
     "itemName": "d_score",
+    "imageName": "duel_d_score.png",
     "roiFront": "604,484,108,28",
     "roiBack": "604,484,108,28",
     "mode": "DigitCounter",
@@ -19,6 +21,7 @@
   },
   {
     "itemName": "d_celeb_star",
+    "imageName": "duel_d_celeb_star.png",
     "roiFront": "625,454,77,37",
     "roiBack": "625,454,77,37",
     "mode": "Digit",
@@ -28,6 +31,7 @@
   },
   {
     "itemName": "d_hand",
+    "imageName": "duel_d_hand.png",
     "roiFront": "31,639,63,45",
     "roiBack": "31,639,63,45",
     "mode": "Single",
@@ -37,6 +41,7 @@
   },
   {
     "itemName": "d_auto",
+    "imageName": "duel_d_auto.png",
     "roiFront": "30,640,65,44",
     "roiBack": "30,640,65,44",
     "mode": "Single",
@@ -46,6 +51,7 @@
   },
   {
     "itemName": "d_ban_name",
+    "imageName": "duel_d_ban_name.png",
     "roiFront": "92,97,82,25",
     "roiBack": "92,97,82,25",
     "mode": "Single",

@@ -291,7 +291,7 @@ class AssetsExtractor:
         :return:
         """
         item = data[0]
-        if 'imageName' in item:
+        if 'imageName' in item and 'threshold' in item:
             return True
         return False
 

@@ -355,7 +355,11 @@ class ProcessManager(QObject):
     def gui_task_list(self, config: str) -> str:
         if config in self.clients:
             logger.info(f'Gui get {config} task list')
-            return self.check_script(config).gui_task_list()
+            script = self.check_script(config)
+            if script is None:
+                logger.error(f'[gui_task_list] check_script returned None for "{config}" — script process may have died')
+                return None
+            return script.gui_task_list()
         else:
             logger.info(f'Script {config} is not running')
             return None

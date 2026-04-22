@@ -32,7 +32,9 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
         如果没有票了，那么就返回False
         :return:
         """
-        self.wait_until_appear(self.I_BACK_RED)
+        if not self.retry_until_appear(self.I_BACK_RED):
+            logger.error('[is_ticket] I_BACK_RED never appeared — UI may be stuck')
+            return False
         self.screenshot()
         cu, res, total = self.O_NUMBER.ocr(self.device.image)
         if cu == 0 and cu + res == total:
@@ -292,6 +294,37 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
             return True
         return False
 
+    def retry_until_appear(self, target, wait_time: int = 10, max_retries: int = 3,
+                           recovery_click=None) -> bool:
+        """
+        Generic retry wrapper around wait_until_appear with troubleshooting logs.
+        :param target:       RuleImage or RuleOcr to wait for
+        :param wait_time:    seconds to wait per attempt before considering it a timeout
+        :param max_retries:  number of attempts before giving up
+        :param recovery_click: optional RuleImage to click between retries as a recovery action
+        :return: True if target appeared, False if all retries exhausted
+        """
+        for attempt in range(1, max_retries + 1):
+            logger.info(f'[retry_until_appear] Attempt {attempt}/{max_retries}: waiting for {target.name} '
+                        f'(timeout={wait_time}s)')
+            appeared = self.wait_until_appear(target, wait_time=wait_time)
+            if appeared:
+                return True
+            # --- troubleshooting snapshot ---
+            self.screenshot()
+            logger.warning(f'[retry_until_appear] Attempt {attempt}/{max_retries}: {target.name} '
+                           f'not found within {wait_time}s — capturing screen state for diagnosis')
+            if self.appear(self.I_FRESH_ENSURE):
+                logger.warning('[retry_until_appear] Refresh-confirm popup is visible — closing it')
+                self.appear_then_click(self.I_FRESH_ENSURE, interval=1)
+            elif recovery_click is not None:
+                logger.info(f'[retry_until_appear] Clicking recovery target: {recovery_click.name}')
+                self.appear_then_click(recovery_click, interval=1)
+            else:
+                logger.info('[retry_until_appear] No recovery action configured; waiting before next attempt')
+        logger.error(f'[retry_until_appear] {target.name} did not appear after {max_retries} retries — giving up')
+        return False
+
     def check_ticket(self, base: int=0) -> bool:
         """
         检查是不是有票， 检查这个票是否大于等于基准
@@ -301,20 +334,31 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
         if base < 0 or base > 30:
             logger.warning(f'It is not a valid base {base}')
             base = 0
-        self.wait_until_appear(self.I_BACK_RED)
+        if not self.retry_until_appear(self.I_BACK_RED):
+            logger.error('[check_ticket] I_BACK_RED never appeared — UI may be stuck')
+            return False
+        if not self.retry_until_appear(self.I_FRESH):
+            logger.error('[check_ticket] I_FRESH never appeared — UI may be stuck')
+            return False
         self.screenshot()
         cu, res, total = self.O_NUMBER.ocr(self.device.image)
+        logger.debug(f'[check_ticket] OCR read #1 — cu={cu}, res={res}, total={total}')
 
         if total == 0:
+            logger.warning(f'[check_ticket] total=0 on first read (screen may be mid-transition); '
+                           f'running reward_detect_click then re-reading')
             self.reward_detect_click(True)
-            # 增加出现聊天框遮挡，处理奖励之后，重新识别票数
+            # re-screenshot before re-reading to get a fresh frame
+            self.screenshot()
             cu, res, total = self.O_NUMBER.ocr(self.device.image)
+            logger.debug(f'[check_ticket] OCR read #2 (post reward_detect_click) — cu={cu}, res={res}, total={total}')
         if cu == 0 and cu + res == total:
-            logger.warning(f'Execute raid failed, no ticket')
+            logger.warning(f'Execute raid failed, no ticket (cu={cu}, res={res}, total={total})')
             return False
         elif cu + res == total and cu < base:
-            logger.warning(f'Execute raid failed, ticket is not enough')
+            logger.warning(f'Execute raid failed, ticket is not enough (cu={cu} < base={base}, total={total})')
             return False
+        logger.info(f'[check_ticket] Ticket OK — cu={cu}, res={res}, total={total}, base={base}')
         return True
 
     @cached_property
@@ -422,7 +466,7 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, RealmRaidAssets):
         if screenshot:
             self.screenshot()
         # 由于更改识别顺序，退出战斗之后，需要先等待回到个人突破界面，即识别到红色退出按钮，再进行奖励判断
-        self.wait_until_appear(self.I_BACK_RED)
+        self.retry_until_appear(self.I_BACK_RED)
         text = self.O_TEXT.ocr(self.device.image)
         # 识别突破卷区域，如果识别到了且其中含有文字，即有聊天框遮挡则进入循环，等待三胜奖励出现并点击，循环退出条件为识别到票（即*/*的形式）
         if text != "":

@@ -10,7 +10,7 @@
   },
   {
     "itemName": "number",
-    "roiFront": "1143,13,80,39",
+    "roiFront": "1130,5,145,45",
     "roiBack": "0,0,100,100",
     "mode": "DigitCounter",
     "method": "Default",

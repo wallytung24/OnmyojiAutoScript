@@ -101,8 +101,8 @@
   {
     "itemName": "buff_gold_100",
     "imageName": "gb_buff_gold_100.png",
-    "roiFront": "371,329,389,54",
-    "roiBack": "371,329,389,54",
+    "roiFront": "377,269,354,40",
+    "roiBack": "371,247,389,241",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "金币加成100"
@@ -110,8 +110,8 @@
   {
     "itemName": "buff_exp_50",
     "imageName": "gb_buff_exp_50.png",
-    "roiFront": "378,400,370,50",
-    "roiBack": "378,400,370,50",
+    "roiFront": "372,333,370,50",
+    "roiBack": "363,251,390,232",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "经验加成50"
@@ -119,8 +119,8 @@
   {
     "itemName": "buff_exp_100",
     "imageName": "gb_buff_exp_100.png",
-    "roiFront": "372,463,386,50",
-    "roiBack": "372,463,386,50",
+    "roiFront": "380,400,353,50",
+    "roiBack": "372,243,386,270",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "经验加成100"

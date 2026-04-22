@@ -8,6 +8,8 @@ from module.config.config import Config
 from module.config.utils import convert_to_underscore
 from module.config.config_model import ConfigModel
 
+
+
 from module.logger import logger
 from pydantic import BaseModel, ValidationError
 
@@ -87,6 +89,10 @@ class ConfigModify(Config):
             scheduler = value["scheduler"]
             item = {"enable": scheduler["enable"],
                     "next_run": str(scheduler["next_run"])}
-            key = self.config.model.type(key)
+            try:
+                key = ConfigModel.type(key)
+            except (KeyError, IndexError) as e:
+                logger.warning(f'[gui_task_list] Could not resolve type for key "{key}": {e}')
+                continue
             result[key] = item
         return json.dumps(result)

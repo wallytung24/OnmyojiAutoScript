@@ -38,7 +38,7 @@
   {
     "itemName": "town_goto_demon_encounter",
     "imageName": "page_town_goto_demon_encounter.png",
-    "roiFront": "617,135,51,75",
+    "roiFront": "617,171,51,39",
     "roiBack": "232,121,873,100",
     "method": "Template matching",
     "threshold": 0.7,
@@ -146,7 +146,7 @@
   {
     "itemName": "town_goto_hyakkiyakou",
     "imageName": "page_town_goto_hyakkiyakou.png",
-    "roiFront": "880,165,53,69",
+    "roiFront": "879,173,53,69",
     "roiBack": "827,149,148,100",
     "method": "Template matching",
     "threshold": 0.8,

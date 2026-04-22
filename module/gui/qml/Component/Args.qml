@@ -113,6 +113,13 @@ Item {
                         return
                     }
                 }
+                else if(arg.type === "time" || arg.type === "date_time" || arg.type === "time_delta"){
+                    object = string_item.createObject(group_column)
+                    if(object === null){
+                        console.error("can not create component string_item for time type", arg.title)
+                        return
+                    }
+                }
 
 
                 if(object === null){
@@ -558,7 +565,7 @@ Item {
         const groups = MP.parseGroups(args["properties"])
 
         for(let task in group){
-            const argument = MP.parseArgument(args.definitions, group[task])
+            const argument = MP.parseArgument(args["$defs"], group[task])
             const groupLetter = groups[group[task]]
             const argumentVuale = MP.mergeArgument(argument, values[groupLetter])
 //            console.debug(JSON.stringify( argumentVuale ))

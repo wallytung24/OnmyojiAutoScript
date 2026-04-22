@@ -11,7 +11,7 @@
   {
     "itemName": "main_goto_onmyodo",
     "imageName": "page_main_goto_onmyodo.png",
-    "roiFront": "960,590,39,36",
+    "roiFront": "996,612,39,36",
     "roiBack": "960,590,120,100",
     "method": "Template matching",
     "threshold": 0.5,
@@ -20,7 +20,7 @@
   {
     "itemName": "main_goto_friends",
     "imageName": "page_main_goto_friends.png",
-    "roiFront": "845,590,55,55",
+    "roiFront": "877,621,55,55",
     "roiBack": "845,590,120,100",
     "method": "Template matching",
     "threshold": 0.7,
@@ -47,7 +47,7 @@
   {
     "itemName": "main_goto_guild",
     "imageName": "page_main_goto_guild.png",
-    "roiFront": "495,590,50,22",
+    "roiFront": "546,625,50,22",
     "roiBack": "495,590,120,100",
     "method": "Template matching",
     "threshold": 0.7,
@@ -56,7 +56,7 @@
   {
     "itemName": "main_goto_team",
     "imageName": "page_main_goto_team.png",
-    "roiFront": "395,590,38,48",
+    "roiFront": "448,612,38,48",
     "roiBack": "395,590,120,100",
     "method": "Template matching",
     "threshold": 0.7,
@@ -65,7 +65,7 @@
   {
     "itemName": "main_goto_collection",
     "imageName": "page_main_goto_collection.png",
-    "roiFront": "70,590,36,41",
+    "roiFront": "82,618,36,41",
     "roiBack": "70,590,120,100",
     "method": "Template matching",
     "threshold": 0.7,
@@ -190,7 +190,7 @@
   },
   {
     "itemName": "dlc_close",
-    "imageName": "store_dlc_close.png",
+    "imageName": "page_dlc_close.png",
     "roiFront": "916,147,24,25",
     "roiBack": "916,147,24,25",
     "method": "Template matching",

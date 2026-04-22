@@ -58,6 +58,10 @@ Item {
             mirrorImage.roiGreen_width = parseInt(width)
             mirrorImage.roiGreen_height = parseInt(height)
 
+            // Load reference image for the selected item
+            templatePreview.source = ""
+            const dir = ruleFile.file.substring(0, ruleFile.file.lastIndexOf("/"))
+            templatePreview.source = "file:///" + dir + "/" + currentItem.imageName
         }
     }
 
@@ -113,6 +117,59 @@ Item {
                     disabled: true
                     text: (typeof ruleFile.currentItem === "undefined")? "" : ruleFile.currentItem.itemName
                     width: 200
+                }
+            }
+            // image name
+            Item{
+                width: coi.width
+                height: 40
+                FluText{
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "Image name"
+                    font: FluTextStyle.BodyStrong
+                }
+                FluTextBox{
+                    id: imageName
+                    anchors{
+                        right: parent.right
+                        verticalCenter: parent.verticalCenter
+                    }
+                    disabled: true
+                    text:(typeof ruleFile.currentItem === "undefined")? "" : ruleFile.currentItem.imageName
+                    placeholderText:"reference image name"
+                    width: 200
+                }
+            }
+            // reference image preview
+            Item{
+                width: coi.width
+                height: visible ? 120 : 0
+                visible: typeof ruleFile.currentItem !== "undefined" && ruleFile.currentItem !== ""
+                Rectangle{
+                    width: 110
+                    height: 110
+                    anchors.centerIn: parent
+                    color: "#1a1a1a"
+                    border.color: "#444"
+                    border.width: 1
+                    Image{
+                        id: templatePreview
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        fillMode: Image.PreserveAspectFit
+                        cache: false
+                        source: {
+                            if(typeof ruleFile.currentItem === "undefined" || ruleFile.currentItem === "")
+                                return ""
+                            const dir = ruleFile.file.substring(0, ruleFile.file.lastIndexOf("/"))
+                            return "file:///" + dir + "/" + ruleFile.currentItem.imageName
+                        }
+                        onStatusChanged: {
+                            if(status === Image.Error)
+                                console.warn("Preview image not found:", source)
+                        }
+                    }
                 }
             }
 
@@ -314,12 +371,32 @@ Item {
 在移动边框时右边的roi并不会实时显示，当切换软件的焦点时更新显示，但是具体的数值是更新的。
 投屏的设置最上边点击即可"
         }
-
+        FluFilledButton{
+            anchors{
+                right: parent.right
+                rightMargin: 10
+                top: parent.top
+                topMargin: 10
+            }
+            text:"Save image"
+            onClicked: {
+                if(typeof ruleFile.currentItem === "undefined" || ruleFile.currentItem === ""){
+                    return
+                }
+                const i = ruleFile.file.lastIndexOf("/")
+                const imagepath = ruleFile.file.substring(0, i)
+                mirrorImage.save_target_image(ruleFile.currentItem.roiFront, imagepath + "/" + ruleFile.currentItem.imageName)
+                templatePreview.source = ""
+                templatePreview.source = "file:///" + imagepath + "/" + ruleFile.currentItem.imageName
+                showSuccess("Save reference image")
+            }
+        }
     }
 
     function add(){
         const item ={}
         item["itemName"] = "new"
+        item["imageName"] = "ocr_new.png"
         item["roiFront"] = "0,0,100,100"
         item["roiBack"] = "0,0,100,100"
         item["mode"] = "Single"
@@ -331,7 +408,7 @@ Item {
     }
 
     function edit(model){
-
+        model.imageName = ruleFile.folder + "_" + model.itemName + ".png"
     }
 
     function save(){
@@ -340,6 +417,7 @@ Item {
             const item = ruleFile.list_model.get(i)
             const itemData = {}
             itemData["itemName"] = item["itemName"]
+            itemData["imageName"] = item["imageName"] || ""
             itemData["roiFront"] = item["roiFront"]
             itemData["roiBack"] = item["roiBack"]
             itemData["mode"] = item["mode"]
